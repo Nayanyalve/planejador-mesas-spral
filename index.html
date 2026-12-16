@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planejador de mesas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <img src="imagens/spral_logo.png" alt="SPRAL">
+      </div>
+      <div class="tag">Ferramenta de planejamento</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Mais espaço para planejar</div>
+      <h1>Planeje cada projeto na mesa</h1>
+      <p>Registre os projetos com as medidas e a folga necessária. Acompanhe o espaço ocupado e veja o que já foi planejado em cada mesa.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card">
+        <div class="cardhead">
+          <div>
+            <div class="step">Etapa 01</div>
+            <h2>Escolha a mesa</h2>
+          </div>
+          <div class="count">4 mesas cadastradas</div>
+        </div>
+
+        <div class="tablelist" id="tables"></div>
+
+        <div class="sectionlabel">Dados do projeto</div>
+        <form id="projectForm">
+          <div class="fields">
+            <div class="field">
+              <label for="company">Nome da empresa *</label>
+              <input id="company" required placeholder="Ex.: Exlabesa">
+            </div>
+
+            <div class="field">
+              <label for="piece">Nome da peça *</label>
+              <input id="piece" required placeholder="Ex.: P15-164">
+            </div>
+
+            <div class="field">
+              <label for="length">Comprimento *</label>
+              <input id="length" required type="number" min="0.01" step="0.01" placeholder="Ex.: 12">
+            </div>
+
+            <div class="field">
+              <label for="width">Largura *</label>
+              <input id="width" required type="number" min="0.01" step="0.01" placeholder="Ex.: 2,4">
+            </div>
+
+            <div class="field">
+              <label for="quantity">Quantidade a produzir *</label>
+              <input id="quantity" required type="number" min="1" step="1" placeholder="Ex.: 10">
+            </div>
+
+            <div class="field">
+              <label for="gap">Ponto morto / folga *</label>
+              <input id="gap" required type="number" min="20" step="1" placeholder="Ex.: 20 ou 40">
+              <div class="unitnote">Digite a folga em centímetros (cm)</div>
+            </div>
+
+            <div class="field span2">
+              <label for="sameDay">Este projeto precisa ser feito no mesmo dia que os outros? *</label>
+              <select id="sameDay" required>
+                <option value="" selected disabled>Selecione uma opção</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">Adicionar à mesa</button>
+            <span class="error" id="error" role="alert"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result">
+        <div class="cardhead">
+          <div>
+            <div class="step">Resumo da mesa</div>
+            <h2 id="summaryName">Mesa 1</h2>
+          </div>
+        </div>
+
+        <div class="muted" id="chosen"></div>
+
+        <div class="status">
+          <div class="statusline">
+            <span class="dot" id="dot"></span>
+            <span id="statusTitle">Mesa livre</span>
+          </div>
+          <p id="statusText"></p>
+        </div>
+
+        <div class="metric">
+          <div class="metriclabel">Comprimento planejado, incluindo folgas</div>
+          <div class="big"><span id="percent">0</span><small> %</small></div>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <div class="barlabels">
+            <span id="used">Ocupado: 0 m</span>
+            <span id="capacity">Mesa: 60 m</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card projects" style="margin-top:18px">
+      <div class="projectshead">
+        <h2>Projetos planejados nesta mesa</h2>
+        <span class="projectcount" id="projectCount">0 projetos</span>
+      </div>
+      <div class="empty" id="empty">Ainda não há projetos nesta mesa. Escolha uma mesa e adicione o primeiro projeto.</div>
+      <div class="projectlist" id="projectList"></div>
+    </section>
+
+    <p class="foot">
+      <strong>Como funciona:</strong> cada unidade da quantidade reserva o comprimento do projeto mais a folga digitada. O espaço e a largura são comparados com as dimensões da mesa. Os registos ficam salvos neste navegador.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
